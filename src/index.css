@@ -1,0 +1,331 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Roboto:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: transparent;
+    --bg-tertiary: transparent;
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-tertiary: #6b7280;
+    --border-color: rgba(0, 0, 0, 0.06);
+    --card-bg: rgba(255, 255, 255, 0.5);
+    --card-border: rgba(0, 0, 0, 0.05);
+    --card-shadow: 0 10px 30px -4px rgba(0, 0, 0, 0.04);
+    --accent-primary: #1d4ed8;
+    /* Deep Professional Blue */
+    --accent-secondary: #2563eb;
+    --accent-primary-rgb: 29, 78, 216;
+
+    /* Aliases for App.tsx */
+    --background: var(--bg-primary);
+    --surface: var(--bg-primary);
+    --text: var(--text-primary);
+    --border: var(--border-color);
+    --accent: var(--accent-primary);
+  }
+
+  .dark {
+    --bg-primary: #050505;
+    --bg-secondary: transparent;
+    --bg-tertiary: transparent;
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-tertiary: #9ca3af;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --card-bg: rgba(255, 255, 255, 0.04);
+    --card-border: rgba(255, 255, 255, 0.08);
+    --card-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.3);
+    --accent-primary: #3b82f6;
+    --accent-secondary: #60a5fa;
+    --accent-primary-rgb: 59, 130, 246;
+
+    /* Aliases for App.tsx */
+    --background: var(--bg-primary);
+    --surface: #111111;
+    --text: var(--text-primary);
+    --border: var(--border-color);
+    --accent: var(--accent-primary);
+  }
+
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] font-sans antialiased;
+  }
+
+  .global-grid-bg {
+    background-image:
+      linear-gradient(to right, rgba(128, 128, 128, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(128, 128, 128, 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display font-bold tracking-tight;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-[var(--card-bg)] border border-[var(--card-border)] backdrop-blur-[16px];
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .bento-card {
+    @apply bg-[var(--card-bg)] border border-[var(--card-border)] backdrop-blur-[16px] rounded-[2.5rem] overflow-hidden transition-all duration-500 relative;
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--card-shadow);
+  }
+
+  .bento-card:hover {
+    @apply -translate-y-2;
+    box-shadow: 0 20px 40px -15px rgba(var(--accent-primary-rgb), 0.15);
+    border-color: rgba(var(--accent-primary-rgb), 0.4);
+  }
+
+  .btn-primary {
+    @apply flex items-center justify-center gap-2 rounded-full bg-[var(--accent-primary)] text-white font-semibold px-6 py-3 transition-all duration-300;
+    box-shadow: 0 4px 14px 0 rgba(var(--accent-primary-rgb), 0.39);
+  }
+
+  .btn-primary:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 6px 20px rgba(var(--accent-primary-rgb), 0.23);
+  }
+
+  .btn-secondary {
+    @apply rounded-full bg-[var(--card-bg)] text-[var(--text-primary)] font-semibold border border-[var(--card-border)] px-6 py-3 transition-all duration-300;
+  }
+
+  .btn-secondary:hover {
+    @apply bg-[var(--bg-secondary)] shadow-md;
+  }
+
+  .input-field {
+    @apply w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl py-4 px-6 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]/20 transition-all backdrop-blur-[16px];
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .editorial-accent {
+    @apply font-display font-semibold opacity-90;
+  }
+
+  .premium-card {
+    @apply bg-[var(--card-bg)] border border-[var(--card-border)] backdrop-blur-[16px] rounded-3xl transition-all duration-300;
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-glow {
+    position: relative;
+  }
+
+  .card-glow::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(to right, var(--accent-primary), var(--accent-secondary));
+    z-index: -1;
+    opacity: 0;
+    filter: blur(8px);
+    transition: opacity 0.3s ease;
+  }
+
+  .card-glow:hover::before {
+    opacity: 0.3;
+  }
+
+  .input-premium {
+    @apply w-full bg-[var(--card-bg)] border border-[var(--card-border)] rounded-2xl py-3 px-4 text-sm text-[var(--text-primary)] placeholder:text-[var(--text-tertiary)] focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)]/20 transition-all backdrop-blur-[16px];
+    -webkit-backdrop-filter: blur(16px);
+  }
+}
+
+.dashboard-preview-wrapper {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+}
+
+.dashboard-preview-scale {
+  transform-origin: top center;
+}
+
+@media (max-width: 768px) {
+  .dashboard-preview-scale {
+    transform: scale(0.6);
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-preview-scale {
+    transform: scale(0.5);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* Map Marker Animations */
+@keyframes bounce-marker {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.marker-bounce {
+  animation: bounce-marker 0.5s ease-in-out infinite;
+}
+
+/* Marker Cluster Styles */
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+  background: rgba(var(--accent-primary-rgb), 0.15) !important;
+  border: 2px solid rgba(var(--accent-primary-rgb), 0.4) !important;
+  border-radius: 50% !important;
+  backdrop-filter: blur(8px);
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+  background: rgba(var(--accent-primary-rgb), 0.85) !important;
+  color: white !important;
+  font-family: 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  border-radius: 50% !important;
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+  text-align: center !important;
+  margin: 4px !important;
+}
+
+.marker-cluster-medium {
+  background: rgba(234, 179, 8, 0.15) !important;
+  border-color: rgba(234, 179, 8, 0.4) !important;
+}
+.marker-cluster-medium div {
+  background: rgba(234, 179, 8, 0.85) !important;
+}
+
+.marker-cluster-large {
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: rgba(239, 68, 68, 0.4) !important;
+}
+.marker-cluster-large div {
+  background: rgba(239, 68, 68, 0.85) !important;
+}
+
+/* Enhanced Leaflet Popup */
+.leaflet-popup-content-wrapper {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.2) !important;
+  backdrop-filter: blur(16px) !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.leaflet-popup-content {
+  margin: 0 !important;
+  font-family: 'Inter', sans-serif !important;
+  color: var(--text-primary) !important;
+  min-width: 220px !important;
+}
+
+.leaflet-popup-tip {
+  background: var(--card-bg) !important;
+  border: 1px solid var(--card-border) !important;
+  box-shadow: none !important;
+}
+
+.leaflet-popup-close-button {
+  color: var(--text-tertiary) !important;
+  font-size: 20px !important;
+  top: 8px !important;
+  right: 10px !important;
+  z-index: 10;
+}
+
+/* Smart Filter Panel */
+.filter-chip {
+  @apply px-3 py-1.5 rounded-full text-xs font-sans font-bold border cursor-pointer transition-all duration-200 select-none;
+}
+
+.filter-chip:hover {
+  @apply scale-105;
+}
+
+.filter-chip-active {
+  @apply bg-[var(--accent-primary)] text-white border-[var(--accent-primary)] shadow-md;
+  box-shadow: 0 4px 12px rgba(var(--accent-primary-rgb), 0.3);
+}
+
+.filter-chip-inactive {
+  @apply bg-[var(--card-bg)] text-[var(--text-secondary)] border-[var(--card-border)];
+}
+
+/* Loading skeleton */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, var(--card-bg) 25%, rgba(var(--accent-primary-rgb), 0.08) 50%, var(--card-bg) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Responsive map fixes */
+@media (max-width: 768px) {
+  .leaflet-popup-content {
+    min-width: 180px !important;
+  }
+  
+  .leaflet-control-zoom {
+    margin-right: 8px !important;
+    margin-bottom: 8px !important;
+  }
+}

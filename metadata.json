@@ -1,0 +1,5 @@
+{
+  "name": "Smart Parking Finder",
+  "description": "A real-time parking discovery and reservation platform with smart availability predictions.",
+  "requestFramePermissions": ["geolocation"]
+}
